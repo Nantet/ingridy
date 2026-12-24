@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entre páginas e tulipas</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#f4ecdb;--bege:#dcc9a8;--rosa:#b9747d;--vinho:#571b2b;--marrom:#453023;--salvia:#7f9174;
+--serif:'IM Fell English','EB Garamond',Georgia,serif;--mao:'La Belle Aurore','Segoe Script',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);color:var(--marrom);background:var(--creme);line-height:1.6;overflow-x:hidden;text-align:center}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .25 0 0 0 0 .13 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+radial-gradient(ellipse 80% 60% at 50% 30%,rgba(255,248,226,.85),transparent 70%),
+radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(105,70,35,.28))}
+main,footer{position:relative;z-index:1}
+h1,h2{font-weight:400;color:var(--vinho);line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--vinho);outline-offset:4px}
+[hidden]{display:none!important}
+.mao{font-family:var(--mao)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+#abertura{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,52px);padding:32px 16px}
+#abertura h1{font-style:italic;font-size:clamp(1.6rem,4.4vw,2.6rem);max-width:19em}
+.mesa{position:relative;display:flex;align-items:flex-end;justify-content:center;width:min(640px,100%);perspective:1600px}
+.fechado{--w:min(270px,62vw);position:relative;width:var(--w);height:calc(var(--w)*1.45);transform-style:preserve-3d;transform:rotateX(6deg) rotateY(-14deg);transition:transform 1.1s cubic-bezier(.6,0,.2,1);z-index:2}
+.fechado:hover{transform:rotateX(3deg) rotateY(-22deg) translateY(-6px)}
+.miolo{position:absolute;inset:5px 0 5px 6px;background:var(--creme);border-radius:2px 6px 6px 2px;box-shadow:7px 0 0 -2px #e8dcc0,8px 0 0 -2px #a98f68,16px 22px 34px rgba(60,30,15,.4);display:flex;align-items:center;justify-content:center;padding:20px;font-style:italic;color:var(--vinho);font-size:1.05rem}
+.capa{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.65,0,.25,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:4px 10px 10px 4px}
+.frente{background:linear-gradient(90deg,rgba(0,0,0,.35) 0 14px,rgba(255,255,255,.1) 17px,transparent 24px),radial-gradient(circle at 60% 30%,#74293c,#4a1523 80%);color:var(--bege);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:34px 26px 26px 34px}
+.frente::before{content:"";position:absolute;inset:14px 14px 14px 30px;border:1px solid rgba(220,201,168,.65);outline:1px solid rgba(220,201,168,.3);outline-offset:4px}
+.frente strong{font-weight:400;font-size:clamp(1.4rem,6vw,1.9rem);line-height:1.15;margin-top:8px}
+.frente svg{width:46%;height:46%}
+.frente span{font-family:var(--mao);font-size:1.15rem}
+.verso{transform:rotateY(180deg);background:#d8c4a0;box-shadow:inset 0 0 0 9px #4a1523}
+.abrindo .fechado{transform:translateX(42%) rotateX(0) rotateY(0)}
+.abrindo .capa{transform:rotateY(-158deg)}
+.buque{position:absolute;bottom:-14px;width:clamp(70px,20vw,150px);height:clamp(190px,44vw,330px);z-index:1;pointer-events:none}
+.buque.e{left:0;transform:rotate(-9deg)}.buque.d{right:0;transform:rotate(10deg) scaleX(-1)}
+.abrir{font-size:1.15rem;font-style:italic;border-bottom:1px solid var(--rosa);padding:4px 2px;color:var(--vinho)}
+</style>
+<section id="abertura">
+  <h1>Existe uma história que eu gostaria que você lesse...</h1>
+  <div class="mesa">
+    <div class="buque e" aria-hidden="true"></div>
+    <button class="fechado" id="livroFechado" aria-label="Abrir o livro">
+      <span class="miolo">Entre todas as histórias que existem, ainda escolheria conhecer a sua.</span>
+      <span class="capa">
+        <span class="face frente">
+          <strong>Entre páginas<br>e tulipas</strong>
+          <svg viewBox="0 0 80 120" fill="none" stroke="#dcc9a8" stroke-width="1.2" aria-hidden="true"><path d="M40 52C22 50 18 30 20 10c8 4 12 9 14 14 1-8 3-14 6-20 3 6 5 12 6 20 2-5 6-10 14-14 2 20-2 40-20 42ZM40 52v64M40 100C22 96 14 80 14 62c14 8 24 20 26 38ZM40 108c14-4 24-16 26-32-14 6-22 16-26 32Z"/></svg>
+          <span>uma história para uma só pessoa</span>
+        </span>
+        <span class="face verso"></span>
+      </span>
+    </button>
+    <div class="buque d" aria-hidden="true"></div>
+  </div>
+  <button class="abrir" id="abrir">Abrir o livro</button>
+</section>
+
+<div id="historia" hidden>
+<style>
+#leitura{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px 14px;gap:18px;animation:surge 1.1s ease both}
+@keyframes surge{from{opacity:0;transform:scale(.95)}}
+.livro{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(940px,100%);height:clamp(540px,78svh,620px);padding:10px;background:#4a1523;border-radius:10px;box-shadow:0 30px 50px -18px rgba(60,28,12,.6);perspective:2200px}
+.pag{position:relative;background:radial-gradient(ellipse at 50% 40%,#fbf5e8,#eee2c8);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:38px clamp(16px,2.6vw,32px) 46px;overflow:auto;min-width:0}
+.esq{box-shadow:inset -26px 0 30px -22px rgba(90,55,25,.55)}
+.dir{box-shadow:inset 26px 0 30px -22px rgba(90,55,25,.55)}
+.pag p.v{font-family:var(--mao);font-size:clamp(1.25rem,1.8vw,1.38rem);line-height:1.6;max-width:24em;text-wrap:balance}
+.pag p.v span{display:block;padding-block:5px;text-wrap:balance}
+.pag .nota{margin-top:26px;font-style:italic;font-size:1.12rem;color:#7a4b50;max-width:20em;border-top:1px solid rgba(127,145,116,.7);padding-top:12px}
+.pag h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+.pag .flor{width:80px;height:150px;margin:14px 0}
+.pag .num{position:absolute;bottom:14px;font-size:.9rem;color:#8c7152}
+.folha{position:absolute;top:10px;bottom:10px;width:calc(50% - 10px);transform-style:preserve-3d;z-index:3;transition:transform 1s cubic-bezier(.6,0,.3,1)}
+.folha>div{position:absolute;inset:0;backface-visibility:hidden}
+.folha .atras{transform:rotateY(180deg)}
+.nav{display:flex;gap:22px;align-items:center;font-size:1.05rem}
+.nav button{padding:8px 4px;border-bottom:1px solid var(--rosa);color:var(--vinho)}
+.nav button:disabled{opacity:.3;cursor:default}
+@media (max-width:700px){.livro{grid-template-columns:1fr;height:clamp(560px,80svh,640px)}.folha{left:10px!important;width:calc(100% - 20px)}}
+</style>
+<section id="leitura" aria-label="O livro">
+  <div class="livro" id="livro"><div class="pag esq" id="pe"></div><div class="pag dir" id="pd"></div></div>
+  <p class="dica">Deslize para o lado para virar a página</p>
+  <div class="nav"><button id="ant">Página anterior</button><span id="onde" aria-live="polite"></span><button id="prox">Próxima página</button></div>
+</section>
+
+<style>
+#tulipas{padding:clamp(70px,12vh,130px) 16px;background:linear-gradient(rgba(127,145,116,0),rgba(127,145,116,.24) 25% 75%,rgba(127,145,116,0))}
+#tulipas h2,#carta h2{font-size:clamp(2rem,5vw,3rem)}
+#tulipas>p,#carta>p{max-width:30em;margin:14px auto 0;font-style:italic;font-size:1.2rem}
+.canteiro{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:4px clamp(4px,3vw,34px);max-width:860px;margin:44px auto 0}
+.tul{display:flex;flex-direction:column;align-items:center;width:clamp(96px,17vw,136px);transition:transform .5s}
+.tul svg{width:100%;height:270px;overflow:visible}
+.tul:hover{transform:translateY(-6px)}
+.tul span{font-family:var(--mao);font-size:1.4rem;color:var(--vinho);border-bottom:2px solid transparent}
+.tul[aria-pressed=true] span{border-color:var(--rosa)}
+.petala{transform-box:view-box;transform-origin:50px 92px;transition:transform 1.3s cubic-bezier(.3,.8,.3,1)}
+.aberta .pe{transform:rotate(-27deg)}.aberta .pd{transform:rotate(27deg)}.aberta .pc{transform:scaleY(.9)}
+#recado{max-width:25em;min-height:9.5em;margin:36px auto 0;font-family:var(--mao);font-size:clamp(1.35rem,3vw,1.7rem);text-wrap:balance}
+#recado.novo{animation:surge .8s ease both}
+</style>
+<section id="tulipas">
+  <h2>Uma tulipa para cada palavra</h2>
+  <p>As que meu coração nunca conseguiu dizer. Toque em uma flor para que ela se abra.</p>
+  <div class="canteiro" id="canteiro"></div>
+  <p id="recado" aria-live="polite"></p>
+</section>
+
+<style>
+#carta{padding:clamp(60px,10vh,110px) 16px}
+.envelope{display:block;position:relative;width:min(440px,100%);aspect-ratio:1.55;margin:44px auto 0;filter:drop-shadow(0 18px 18px rgba(80,45,20,.3));transition:transform .4s}
+.envelope:hover{transform:translateY(-5px) rotate(-.6deg)}
+.envelope svg{width:100%;height:100%;display:block}
+.aba{transform-origin:220px 2px;transition:transform .7s}
+.rompe .aba{transform:scaleY(-.75)}
+.lacre{transition:opacity .4s}.rompe .lacre{opacity:0}
+.papel{max-width:620px;margin:40px auto 0;text-align:left;padding:clamp(28px,7vw,66px) clamp(22px,7vw,70px);background:linear-gradient(transparent 33%,rgba(120,80,40,.09) 33.3%,transparent 34% 66%,rgba(120,80,40,.09) 66.3%,transparent 67%),#fbf5e7;box-shadow:0 24px 44px -20px rgba(70,35,15,.55);font-family:var(--mao);font-size:clamp(1.33rem,3.4vw,1.55rem);line-height:1.75;animation:desdobra 1.4s cubic-bezier(.3,.7,.3,1) both;transform-origin:top}
+.papel p+p{margin-top:1.1em}
+.papel .fim{text-align:right;margin-top:1.6em;color:var(--vinho)}
+@keyframes desdobra{from{opacity:0;transform:perspective(900px) rotateX(-55deg)}}
+</style>
+<section id="carta">
+  <h2>Deixei uma carta entre as páginas</h2>
+  <p>Rompa o lacre quando quiser.</p>
+  <button class="envelope" id="envelope" aria-label="Abrir a carta">
+    <svg viewBox="0 0 440 284" aria-hidden="true">
+      <rect width="440" height="284" rx="4" fill="#e6d5b3"/>
+      <path d="M0 2 190 150 0 282ZM440 2 250 150 440 282Z" fill="#dfcba5"/>
+      <path d="M2 284 200 140q20-14 40 0L438 284Z" fill="#ebdcbd" stroke="#c4ab80"/>
+      <path class="aba" d="M2 2H438L240 160q-20 16-40 0Z" fill="#e2cfa9" stroke="#bfa477"/>
+      <g class="lacre"><path d="M220 130c14-3 30 6 32 20 6 12-4 30-18 31-12 9-32 3-36-9-12-9-9-30 4-33 3-6 10-9 18-9Z" fill="#6b2234"/><circle cx="222" cy="155" r="19" fill="none" stroke="#a45a68"/><path d="M222 163c-10-1-12-11-11-20l7 6 4-10 4 10 7-6c1 9-1 19-11 20Zm0 0v8" fill="none" stroke="#e8cfc4" stroke-width="1.4"/></g>
+    </svg>
+  </button>
+  <article class="papel" id="papel" hidden tabindex="-1">
+    <p>Para você,</p>
+    <p>Comecei esta carta muitas vezes. Em todas, tentei soar mais bonito do que sincero, e apaguei. Então vai assim, do jeito que é.</p>
+    <p>Eu gosto de conhecer você. Não só a parte que todo mundo vê, mas as notas de rodapé: o jeito como você conta uma coisa pequena como se fosse importante, o silêncio antes de uma resposta, aquilo que faz seus olhos mudarem quando o assunto é algo que você ama.</p>
+    <p>Admiro a sua coragem, mesmo a que você não chama de coragem. A de levantar em um dia difícil. A de continuar sendo gentil depois de ter motivos para não ser.</p>
+    <p>Sinto saudade em momentos sem aviso: no meio de uma música, numa frase sublinhada, numa flor na calçada. Nessas horas, penso em como seria contar isso para você.</p>
+    <p>Não quero prometer um final. Não sei escrever finais, e desconfio de quem jura que sabe. O que posso oferecer é presença: ouvir com atenção, respeitar as páginas que você ainda não quer abrir e ter paciência com o seu tempo.</p>
+    <p>Você não precisa responder com algo grandioso. Nem precisa responder hoje. Eu só queria que soubesse que, em algum lugar, a sua história é lida com muito cuidado.</p>
+    <p class="fim">Com carinho,<br>quem ainda quer continuar lendo.</p>
+  </article>
+</section>
+
+<style>
+#fim{min-height:80svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:60px 18px}
+#fim h2{font-style:italic;font-size:clamp(1.9rem,5.4vw,3.4rem);max-width:15em}
+#fim .flor{width:110px;height:220px}
+</style>
+<section id="fim">
+  <div class="flor" id="florFim" aria-hidden="true"></div>
+  <h2>Algumas histórias merecem ser vividas, não apenas lidas.</h2>
+  <button class="abrir" id="reler">Reler desde o começo</button>
+</section>
+</div>
+</main>
+
+<style>
+.cai{position:fixed;top:-30px;width:14px;height:18px;border-radius:80% 10% 80% 60%;pointer-events:none;z-index:4;opacity:0;animation:cai linear infinite}
+@keyframes cai{8%{opacity:.6}50%{translate:45px 55vh}90%{opacity:.45}100%{translate:-15px 108vh;rotate:540deg}}
+</style>
+<style>
+/* celular */
+body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button{touch-action:manipulation}
+.dica{display:none}
+@media (max-width:700px){
+#abertura{min-height:100svh;gap:clamp(16px,3.5svh,36px);padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+.mesa{flex-shrink:0;padding-bottom:clamp(36px,8svh,70px)}
+.fechado{--w:min(230px,56vw,34svh)}
+.buque{width:27vw;max-width:120px;height:min(58vw,250px,38svh);bottom:0}
+.buque.e{left:-2px}.buque.d{right:-2px}
+.abrindo .fechado{transform:translateX(12%) scale(1.08) rotateX(0) rotateY(0)}
+.abrir{min-height:48px;padding:10px 18px}
+#leitura{min-height:100svh;padding:max(10px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom));gap:8px}
+.livro{height:max(430px,calc(100svh - 120px));max-height:720px;padding:7px}
+.folha{top:7px;bottom:7px;left:7px!important;width:calc(100% - 14px)}
+.pag{justify-content:safe center;padding:24px 16px 38px;touch-action:pan-y}
+.pag p.v{font-size:clamp(1.18rem,5.4vw,1.45rem)}
+.pag .nota{margin-top:18px;font-size:1.05rem}
+.nav{width:100%;justify-content:space-between;gap:8px;padding:0 6px}
+.nav button{min-height:44px}
+.pag .mao{text-wrap:balance}.quebra{display:none}
+.frente{padding:22px 16px 18px 24px}.frente::before{inset:9px 9px 9px 22px}.frente strong{font-size:clamp(1.15rem,6vw,1.7rem);margin-top:4px}.frente span{font-size:1rem}.frente svg{height:34%;flex-shrink:1;min-height:0}
+.pag h2{font-size:1.8rem}.pag .flor{height:min(150px,18svh);flex-shrink:0;margin:10px 0}
+.dica{display:block;font-style:italic;font-size:.95rem;color:#80565a}
+#tulipas{padding:48px 12px}
+.canteiro{margin-top:24px;gap:10px 2%}
+.tul{width:31%}
+.tul svg{height:clamp(120px,20svh,170px)}
+.tul span{font-size:1.2rem;padding-block:6px}
+#recado{min-height:7.5em;margin-top:20px;font-size:1.3rem;scroll-margin-bottom:24px}
+#carta{padding:48px 10px}
+.papel{margin-top:28px;padding:30px 22px}
+#fim{min-height:100svh;padding-bottom:max(60px,env(safe-area-inset-bottom))}
+}
+</style>
+<div id="petalas" aria-hidden="true"></div>
+
+<script>
+const $=i=>document.getElementById(i);
+const CORES=[['#b9747d','#cf9298'],['#7c2a40','#98405a'],['#e3b9ae','#efd2c6'],['#a5566a','#bd7182'],['#d99a8c','#e8b6a6']];
+function tulipa([a,b],aberta){
+  return `<svg viewBox="0 0 100 220" class="${aberta?'aberta':''}" aria-hidden="true">
+  <path d="M50 90Q44 150 50 218" fill="none" stroke="#6f8064" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M49 208C18 192 8 150 14 112c20 26 34 56 35 96Z" fill="#8c9d7f"/><path d="M50 214c28-14 40-46 38-78-20 20-34 46-38 78Z" fill="#7a8b6e"/>
+  <path d="M50 93C33 88 30 54 50 30c20 24 17 58 0 63Z" fill="#5f1f31" opacity=".55"/>
+  <path class="petala pe" d="M50 93C24 92 16 58 27 26c20 12 34 40 23 67Z" fill="${a}"/>
+  <path class="petala pd" d="M50 93c26-1 34-35 23-67-20 12-34 40-23 67Z" fill="${a}"/>
+  <path class="petala pc" d="M50 94C30 90 28 62 50 34c22 28 20 56 0 60Z" fill="${b}"/>
+  <path d="M50 88q-5-22 0-42" fill="none" stroke="#fff" stroke-opacity=".35"/></svg>`;
+}
+document.querySelectorAll('.buque').forEach(el=>el.innerHTML=[[0,-16,.92],[2,15,.84],[1,0,1]].map(([c,r,s])=>
+  `<div style="position:absolute;inset:0;transform-origin:bottom;transform:rotate(${r}deg) scale(${s})">${tulipa(CORES[c],c==1).replace('<svg ','<svg width="100%" height="100%" ')}</div>`).join(''));
+$('florFim').innerHTML=tulipa(CORES[0]).replace('<svg ','<svg width="100%" height="100%" style="overflow:visible" ');
+
+/* páginas */
+const verso=(linhas,nota)=>`<p class="v">${linhas.map(l=>`<span>${l}</span>`).join('')}</p>${nota?`<p class="nota">${nota}</p>`:''}`;
+const PAGS=[
+ `<h2>Entre páginas<br>e tulipas</h2><div class="flor">${tulipa(CORES[0],true).replace('<svg ','<svg width="100%" height="100%" ')}</div><p class="mao" style="font-size:1.4rem">Entre todas as histórias que existem,<br class="quebra"> ainda escolheria conhecer a sua.</p>`,
+ verso(['Existem histórias que começam com um simples olhar,','outras precisam de capítulos inteiros para acontecer.','Mas existem aquelas que, mesmo depois de terminadas,','continuam vivendo dentro da gente.'],'Há nomes que a gente lê uma vez e passa a reconhecer em qualquer página.'),
+ verso(['Talvez sejamos como livros,','cheios de páginas que ninguém conhece,','com capítulos que gostaríamos de reescrever','e sentimentos que nem sempre conseguimos descrever.'],'Você não precisa esconder as páginas amassadas. Elas também são parte do livro.'),
+ verso(['Se eu pudesse te oferecer alguma coisa,','não seria apenas uma flor.','Seriam tulipas, uma para cada palavra','que meu coração nunca conseguiu dizer.'],'Elas estão logo depois deste livro, esperando você.'),
+ verso(['Porque algumas pessoas são como primavera:','não precisam fazer barulho para transformar tudo.','Apenas chegam, florescem em algum lugar dentro da gente','e deixam o mundo um pouco mais bonito.'],'Recomeçar não é apagar o inverno. É deixar que algo nasça depois dele.'),
+ verso(['E se a vida fosse uma biblioteca infinita,','entre milhares de histórias e finais diferentes,','eu ainda teria curiosidade de abrir a sua.'],'Eu passaria os dedos pelas lombadas até encontrar.'),
+ verso(['Não para descobrir como termina,','mas para conhecer cada página,','cada detalhe, cada silêncio','e tudo aquilo que ainda está por florescer.'],'Sem pular capítulos. Sem espiar a última linha.'),
+ verso(['Talvez algumas histórias não precisem de um final perfeito.','Talvez só precisem de alguém que queira continuar lendo.'],'Eu quero.')
+];
+const celular=matchMedia('(max-width:700px)'), calmo=matchMedia('(prefers-reduced-motion:reduce)');
+let atual=0, virando=false;
+const passo=()=>celular.matches?1:2;
+const html=i=>PAGS[i]+`<span class="num">${i+1}</span>`;
+function mostra(){
+  atual-=atual%passo();
+  $('pe').innerHTML=html(atual);
+  $('pd').hidden=celular.matches;
+  if(!celular.matches)$('pd').innerHTML=html(atual+1);
+  rotulos();
+}
+function rotulos(){
+  $('ant').disabled=atual===0;
+  const ultima=atual+passo()>=PAGS.length;
+  $('prox').textContent=ultima?'Ir às tulipas':'Próxima página';
+  $('onde').textContent=`${atual/passo()+1} de ${PAGS.length/passo()}`;
+}
+function vira(d){
+  if(virando)return;
+  if(d>0&&atual+passo()>=PAGS.length){$('tulipas').scrollIntoView();return}
+  const novo=atual+d*passo(); if(novo<0)return;
+  if(calmo.matches){atual=novo;mostra();return}
+  virando=true;
+  const um=celular.matches, f=document.createElement('div'); f.className='folha';
+  const face=(cls,lado,i)=>`<div class="${cls}"><div class="pag ${lado}" style="height:100%">${i==null?'':html(i)}</div></div>`;
+  let de=0, para;
+  if(um){ /* uma página: a folha gira na lombada */
+    f.style.transformOrigin='left center';
+    if(d>0){f.innerHTML=face('','dir',atual);$('pe').innerHTML=html(novo);para=-100}
+    else{f.innerHTML=face('','dir',novo);de=-100;para=0}
+  }else if(d>0){
+    f.style.left='50%';f.style.transformOrigin='left center';
+    f.innerHTML=face('','dir',atual+1)+face('atras','esq',novo);$('pd').innerHTML=html(novo+1);para=-180;
+  }else{
+    f.style.left='10px';f.style.transformOrigin='right center';
+    f.innerHTML=face('','esq',atual)+face('atras','dir',novo+1);$('pe').innerHTML=html(novo);para=180;
+  }
+  f.style.transform=`rotateY(${de}deg)`; $('livro').appendChild(f); f.offsetWidth;
+  f.style.transform=`rotateY(${para}deg)`;
+  setTimeout(()=>{atual=novo;mostra();f.remove();virando=false},1020);
+}
+$('prox').onclick=()=>vira(1); $('ant').onclick=()=>vira(-1);
+celular.addEventListener('change',mostra);
+addEventListener('keydown',e=>{if($('historia').hidden)return;const r=$('leitura').getBoundingClientRect();if(r.bottom<innerHeight/2)return;if(e.key==='ArrowRight')vira(1);if(e.key==='ArrowLeft')vira(-1)});
+let x0=null, y0=0;
+$('livro').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+$('livro').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(e.changedTouches[0].clientY-y0)*1.3)vira(d<0?1:-1)});
+mostra();
+
+/* tulipas */
+const FLORES=[
+ ['Saudade','Não é falta do que acabou. É vontade de dividir com você o que acabou de acontecer.'],
+ ['Admiração','Você faz coisas difíceis em silêncio. Eu reparo, e fico em silêncio também, de puro respeito.'],
+ ['Cuidado','Chegou bem? Comeu? Dormiu um pouco? Às vezes é assim que o carinho fala.'],
+ ['Recomeço','Ninguém precisa florescer no mesmo lugar onde se machucou. Há terra nova, e há tempo.'],
+ ['Fica','Sem pressa e sem promessa grande demais. Só mais um capítulo, se você também quiser.']
+];
+FLORES.forEach(([nome,texto],i)=>{
+  const b=document.createElement('button'); b.className='tul'; b.setAttribute('aria-pressed','false');
+  b.innerHTML=tulipa(CORES[i])+`<span>${nome}</span>`;
+  b.onclick=()=>{b.querySelector('svg').classList.add('aberta');
+    document.querySelectorAll('.tul').forEach(t=>t.setAttribute('aria-pressed',t===b));
+    const r=$('recado');r.textContent=texto;r.classList.remove('novo');r.offsetWidth;r.classList.add('novo');if(celular.matches)r.scrollIntoView({block:'nearest'})};
+  $('canteiro').appendChild(b);
+});
+
+/* carta */
+$('envelope').onclick=()=>{const e=$('envelope');e.classList.add('rompe');
+  setTimeout(()=>{e.hidden=true;$('papel').hidden=false;$('papel').focus({preventScroll:true})},calmo.matches?0:850)};
+
+/* abertura */
+let abrindo=false;
+function mostraHistoria(){$('abertura').hidden=true;$('historia').hidden=false;scrollTo(0,0)}
+function abre(){if(abrindo)return;abrindo=true;$('abertura').classList.add('abrindo');setTimeout(mostraHistoria,calmo.matches?0:1900)}
+$('abrir').onclick=$('livroFechado').onclick=abre;
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('florFim').querySelector('svg').classList.add('aberta');o.disconnect()}}),{threshold:.8}).observe($('florFim'));
+$('reler').onclick=()=>{atual=0;mostra();scrollTo({top:0})};
+
+/* pétalas */
+if(!calmo.matches)for(let i=0;i<11;i++){const p=document.createElement('i');p.className='cai';
+  p.style.cssText=`left:${(i*37+5)%97}%;background:${CORES[i%5][1]};animation-duration:${13+i*7%11}s;animation-delay:${i*1.7}s;scale:${.6+(i%4)*.18}`;$('petalas').appendChild(p)}
+
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({aberto:!$('historia').hidden,atual,carta:!$('papel').hidden}));
+const inicia=d=>{if(d?.aberto){mostraHistoria();atual=d.atual|0;mostra();if(d.carta){$('envelope').hidden=true;$('papel').hidden=false}}};
+hot?.ready?hot.ready(inicia):inicia(hot?.data);
+</script>
+</body>
+</html>
